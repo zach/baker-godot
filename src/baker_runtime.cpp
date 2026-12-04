@@ -1264,7 +1264,7 @@ Array BakerRuntime::layer_effect(const String& layer) const {
     for (const baker::LayerEffectEntry& e : *entries) {
         Dictionary d;
         put_source(d, e.source);
-        d["path"] = name_of(e.path);
+        d["path"] = to_godot(e.path->view());
         d["value"] = to_variant(e.values);
         d["below"] = e.below ? to_variant(*e.below) : Variant();
         d["folded"] = int64_t(e.folded);

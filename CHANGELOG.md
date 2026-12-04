@@ -3,6 +3,14 @@
 Releases of Baker for Godot, newest first. Versions follow [semantic
 versioning](https://semver.org); before 1.0.0, a minor version may change the API.
 
+## Unreleased
+
+- **Baker 0.9.0.** The integration builds on it. One source change: a `layer_effect`
+  entry's path is a string in 0.9.0, where it was a symbol. The sample's data, its views
+  of it and every suite are as they were: the runtime and C# tests, the `jump` scenario,
+  the demonstration, the agent's loop, lockstep, the C# port and a Linux release export
+  pass on Godot 4.7.2's .NET build. The evaluation has not been run again on it.
+
 ## 0.4.0 - 2026-11-07
 
 Baker 0.8.0, with both of this integration's requirement notes shipped in it, and the
