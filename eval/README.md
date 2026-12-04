@@ -25,6 +25,12 @@ said to read results from a file and not where to put it; it now says to keep ev
 an agent writes under `runs/`. Rerun with that: 9 of 9, 3 tool calls each, 19 s a run, for
 $0.75. Neither run's rows are in `results.csv`.
 
+**Rerun on Baker 0.9.0** (d9b9686, Godot 4.7.2's .NET build, headless Claude Code 2.1.337,
+2026-12-04), same protocol and model: 9 of 9, in 3 to 5 tool calls (3.8 on average), 16 s a
+run, for $1.08. The fixes are the earlier rounds' (height 125 three times, 135 three
+times, fall_multiplier 2.2, 2.4, 2.4). Not in `results.csv`. The skirmish's rounds were not
+run again on 0.9.0.
+
 ## Phase 2: the skirmish, objectives in tension
 
 Run on 2026-10-31 at a929029 (Baker 0.7.0, Godot 4.5.1, Linux), with headless Claude Code

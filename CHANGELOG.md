@@ -9,7 +9,8 @@ versioning](https://semver.org); before 1.0.0, a minor version may change the AP
   entry's path is a string in 0.9.0, where it was a symbol. The sample's data, its views
   of it and every suite are as they were: the runtime and C# tests, the `jump` scenario,
   the demonstration, the agent's loop, lockstep, the C# port and a Linux release export
-  pass on Godot 4.7.2's .NET build. The evaluation has not been run again on it.
+  pass on Godot 4.7.2's .NET build. The evaluation's three platformer tasks, run again:
+  9 of 9 (`eval/README.md`).
 
 ## 0.4.0 - 2026-11-07
 
