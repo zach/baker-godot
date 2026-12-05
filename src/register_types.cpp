@@ -1,19 +1,16 @@
-// The extension's entry point: registers Baker's classes with Godot.
+// This extension's entry point: registers Baker's classes with Godot. A game's own
+// extension has its own, and calls register_types from it.
 
-#include "baker_binding.hpp"
-#include "baker_runtime.hpp"
+#include "baker_godot/embed.hpp"
 
 #include <gdextension_interface.h>
-#include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
 
 namespace {
 
 void initialize(godot::ModuleInitializationLevel level) {
-    if (level != godot::MODULE_INITIALIZATION_LEVEL_SCENE) return;
-    GDREGISTER_CLASS(baker_godot::BakerRuntime);
-    GDREGISTER_CLASS(baker_godot::BakerBinding);
+    baker_godot::register_types(level);
 }
 
 void uninitialize(godot::ModuleInitializationLevel) {}

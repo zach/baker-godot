@@ -5,6 +5,13 @@ versioning](https://semver.org); before 1.0.0, a minor version may change the AP
 
 ## Unreleased
 
+- **The runtime links into a game's own extension.** The CMake target
+  `baker_godot::runtime` is everything but an entry point, and `baker_godot/embed.hpp` has
+  the two calls a game's extension makes: `register_types`, from its initializer, and
+  `config()`, the `Baker` autoload's Config for the game's C++ to read. One library then
+  holds the game, the runtime and one Baker. This repository's extension is that runtime
+  and an entry point, as before. `tests/embed.sh` builds a game's extension and runs the
+  runtime's tests on it.
 - **Baker 0.9.0.** The integration builds on it. One source change: a `layer_effect`
   entry's path is a string in 0.9.0, where it was a symbol. The sample's data, its views
   of it and every suite are as they were: the runtime and C# tests, the `jump` scenario,

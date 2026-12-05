@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: clang-format-18 --dry-run --Werror src/*.cpp src/*.hpp
+      - run: clang-format-18 --dry-run --Werror src/*.cpp src/*.hpp include/baker_godot/*.hpp tests/embed/*.cpp
 
   sample:
     strategy:
@@ -114,6 +114,10 @@ jobs:
         if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 10
         run: tests/port.sh "$PWD/godot/${{ matrix.godot }}"
+      - name: The runtime linked into a game's own extension
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
+        timeout-minutes: 45
+        run: tests/embed.sh "$PWD/godot/${{ matrix.godot }}"
       - name: A release export, run
         if: ${{ !cancelled() && steps.import.outcome == 'success' && matrix.preset != '' }}
         timeout-minutes: 10

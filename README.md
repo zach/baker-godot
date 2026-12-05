@@ -253,6 +253,7 @@ tests/agent.sh path/to/godot                            # an agent's loop
 tests/lockstep.sh path/to/godot                         # two peers agree on the data
 tests/port.sh path/to/godot-mono                        # the C# skirmish gives the GDScript's results
 tests/export.sh path/to/godot                           # a release export, run
+tests/embed.sh path/to/godot                            # the runtime linked into a game's own extension
 ```
 
 With `BAKER_SHOTS=<dir>`, the end-to-end test also saves screenshots of the editor at each
@@ -287,6 +288,33 @@ dotnet build sample/BakerSample.csproj        # the sample's C#, and the package
 dotnet pack csharp/Baker.Godot -c Release     # the NuGet package Baker.Godot
 godot --headless --path sample res://tests/cs_test.tscn   # the C# tests
 ```
+
+## A game with its own extension
+
+A game whose C++ uses Baker links the runtime into its own GDExtension, rather than
+shipping this one beside it. Two extensions that each link Baker put two Bakers in the
+process, each with its own symbols and tweaks: a value the dock changes in one is not the
+value the game's C++ reads in the other.
+
+```cmake
+add_subdirectory(baker-godot)            # or FetchContent; godot-cpp and Baker are yours if declared first
+target_link_libraries(my_game PRIVATE baker_godot::runtime)
+```
+
+```cpp
+#include "baker_godot/embed.hpp"
+
+void initialize(godot::ModuleInitializationLevel level) {
+    baker_godot::register_types(level);                 // BakerRuntime, BakerBinding
+    if (level == godot::MODULE_INITIALIZATION_LEVEL_SCENE) GDREGISTER_CLASS(MyGame);
+}
+// Later, on the main thread: the stack the dock and every binding see.
+const baker::Config* data = baker_godot::config();
+```
+
+The project keeps `addons/baker`'s scripts and leaves out its `baker.gdextension` and
+`bin/`; the game's `.gdextension` is the only one. `tests/embed.sh` builds such an
+extension (`tests/embed/`) and runs the runtime's tests on it.
 
 ## C#
 
