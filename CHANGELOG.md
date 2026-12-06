@@ -3,7 +3,11 @@
 Releases of Baker for Godot, newest first. Versions follow [semantic
 versioning](https://semver.org); before 1.0.0, a minor version may change the API.
 
-## Unreleased
+## 0.5.0 - 2026-12-06
+
+Baker 0.9.0 and 0.10.0. Built on godot-cpp 10.0.0 (API 4.7), for Godot 4.7.2, on
+Linux and Windows; the C# API is the NuGet package `Baker.Godot`, attached to the release
+beside the addon. macOS stays paused in CI.
 
 - **Baker 0.9.0.** The integration builds on it; the sample's data needs no migration, and
   it bakes no stack image or views, which 0.9.0 asks to regenerate. A shipping build's
