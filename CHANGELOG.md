@@ -12,7 +12,13 @@ versioning](https://semver.org); before 1.0.0, a minor version may change the AP
   holds the game, the runtime and one Baker. This repository's extension is that runtime
   and an entry point, as before. `tests/embed.sh` builds a game's extension and runs the
   runtime's tests on it.
-- **Baker 0.9.0.** The integration builds on it. One source change: a `layer_effect`
+- **Baker 0.10.0.** The integration builds on it, with no source change: every Config
+  it makes already had a tweak registry of its own or none, and nothing here matched a
+  schema's minor version. Every suite passes as it did on 0.9.0, on Godot 4.7.2's .NET
+  build: the runtime and C# tests, the scenarios, the demonstration, the agent's loop,
+  lockstep, the C# port, a Linux release export and the embedded runtime. The agent
+  evaluation was not run again.
+- **Baker 0.9.0.** The integration built on it. One source change: a `layer_effect`
   entry's path is a string in 0.9.0, where it was a symbol. The sample's data, its views
   of it and every suite are as they were: the runtime and C# tests, the `jump` scenario,
   the demonstration, the agent's loop, lockstep, the C# port and a Linux release export

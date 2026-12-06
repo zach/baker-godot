@@ -45,7 +45,7 @@ set(BAKER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 if(NOT TARGET baker::baker)
   FetchContent_Declare(baker
     GIT_REPOSITORY https://github.com/zach/baker.git
-    GIT_TAG        v0.9.0)
+    GIT_TAG        v0.10.0)
   FetchContent_MakeAvailable(baker)
 endif()
 
