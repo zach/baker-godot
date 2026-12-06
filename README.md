@@ -4,7 +4,7 @@ An integration of [Baker](https://github.com/zach/baker) with [Godot](https://go
 tuning data in layers (`default`, `local`, `agent`, experiments), each value knowing where
 it came from, and values tuned while playing written back to their line in the data.
 
-Version 0.4.0 (`CHANGELOG.md`), on Baker 0.9.0 and Godot 4.7.2, for Linux and Windows: the
+Version 0.4.0 (`CHANGELOG.md`), on Baker 0.10.0 and Godot 4.7.2, for Linux and Windows: the
 runtime, the editor loop, agents and exports (phase 1); what a game shaped like a real one
 needs (phase 2): bindings at scale, tables, runtime layers and records, lockstep, rules in
 script, turn scenarios, the dock's data view, and a harder evaluation; and C# (phase 3):
@@ -165,7 +165,7 @@ carry over.
   properties are tweaks:
 
   ```sh
-  godot --headless --path sample -- --baker check --baker-json         # baker.check/1.4
+  godot --headless --path sample -- --baker check --baker-json         # baker.check/1.7
   godot --headless --path sample -- --baker reference --baker-json     # vocabulary, tweaks, shapes
   godot --headless --fixed-fps 60 --path sample -- --baker sim --baker-seeds 1-3 --baker-results runs/before
   godot --headless --path sample -- --baker compare --baker-before runs/before --baker-after runs/after
@@ -212,7 +212,7 @@ carry over.
   or `sim` runs, the game's reads (`Baker.get_value`, `explain`, ...) see that command's data.
 - **The running game's console** (Baker's), on 127.0.0.1 only: `-- --console-port 7000`, or
   `--console-port 0` for a free port, which the game prints (`Baker: console on ...`). A line
-  `(1 {config.toggle agent})` is answered with one line of `baker.reply/1.1` JSON. Baker's
+  `(1 {config.toggle agent})` is answered with one line of `baker.reply/1.3` JSON. Baker's
   Config tools are bound (`config.explain`, `config.set`, `config.toggle`,
   `config.journal`, ...); the ones that write files only with `--console-write`.
   `tests/console.py` is a client.
@@ -267,7 +267,7 @@ the draft creates its tag.
 
 ## Building
 
-CMake fetches godot-cpp (10.0.0, for Godot 4.7) and Baker 0.9.0 (its core, its host kit and its tools), and puts the library in
+CMake fetches godot-cpp (10.0.0, for Godot 4.7) and Baker 0.10.0 (its core, its host kit and its tools), and puts the library in
 `sample/addons/baker/bin/`:
 
 ```sh

@@ -216,7 +216,7 @@ public:
     [[nodiscard]] godot::Dictionary session() const;
 
     // --- Tools and agents. ---
-    // Answers one console line: a request (ID {command}) with one line of baker.reply/1.1
+    // Answers one console line: a request (ID {command}) with one line of baker.reply/1.3
     // JSON, anything else with text. Debug builds only; the Config tools that write files
     // are bound only with --console-write.
     godot::String eval_request(const godot::String& line);

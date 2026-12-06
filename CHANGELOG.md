@@ -12,6 +12,11 @@ versioning](https://semver.org); before 1.0.0, a minor version may change the AP
   exported game's rules failed ("'config.get' is not a function"). `tests/export.sh` now
   calls the rule from an exported game, and runs the duel scenario there.
   `layer_effect`'s paths follow 0.9.0's type.
+- **Baker 0.10.0.** The integration builds on it unchanged: the runtime closes its live
+  Config before a tool command opens its own, so the two never hold the tweak registry at
+  once, which 0.10.0 now refuses. `check --baker-json` writes `baker.check/1.7` and the
+  console answers in `baker.reply/1.3`; the tests take any minor version, and the README
+  names the new ones.
 
 ## 0.4.0 - 2026-11-07
 
