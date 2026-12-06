@@ -3,7 +3,7 @@
 
     tests/console.py PORT '(1 {config.explain player.jump.height})' ...
 
-A request, (ID {command}), is answered with one line of JSON (baker.reply/1.1); each
+A request, (ID {command}), is answered with one line of JSON (baker.reply/1.3); each
 answer ends with an empty line. Waits up to 30 s for the game to start listening.
 """
 import socket

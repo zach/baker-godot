@@ -3,6 +3,25 @@
 Releases of Baker for Godot, newest first. Versions follow [semantic
 versioning](https://semver.org); before 1.0.0, a minor version may change the API.
 
+## 0.5.0 - 2026-12-06
+
+Baker 0.9.0 and 0.10.0. Built on godot-cpp 10.0.0 (API 4.7), for Godot 4.7.2, on
+Linux and Windows; the C# API is the NuGet package `Baker.Godot`, attached to the release
+beside the addon. macOS stays paused in CI.
+
+- **Baker 0.9.0.** The integration builds on it; the sample's data needs no migration, and
+  it bakes no stack image or views, which 0.9.0 asks to regenerate. A shipping build's
+  runtime binds Baker's `config.*` script commands itself, which 0.9.0 no longer does for
+  it: the sample's damage rule reads `config.get rules.level_bonus`, and without them an
+  exported game's rules failed ("'config.get' is not a function"). `tests/export.sh` now
+  calls the rule from an exported game, and runs the duel scenario there.
+  `layer_effect`'s paths follow 0.9.0's type.
+- **Baker 0.10.0.** The integration builds on it unchanged: the runtime closes its live
+  Config before a tool command opens its own, so the two never hold the tweak registry at
+  once, which 0.10.0 now refuses. `check --baker-json` writes `baker.check/1.7` and the
+  console answers in `baker.reply/1.3`; the tests take any minor version, and the README
+  names the new ones.
+
 ## 0.4.0 - 2026-11-07
 
 Baker 0.8.0, with both of this integration's requirement notes shipped in it, and the
