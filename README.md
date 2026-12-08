@@ -290,9 +290,14 @@ godot --headless --path sample res://tests/cs_test.tscn   # the C# tests
 
 ## C#
 
-`csharp/Baker.Godot` is the C# API, published as the NuGet package `Baker.Godot`: typed
-calls over the `Baker` autoload, which the addon provides (a game installs both). See
-`csharp/Baker.Godot/README.md`.
+`csharp/Baker.Godot` is the C# API, the NuGet package `Baker.Godot`: typed calls over the
+`Baker` autoload, which the addon provides (a game installs both). See
+`csharp/Baker.Godot/README.md`. The package is attached to each GitHub release beside the
+addon, and is not on nuget.org yet; add it from the folder you saved it in:
+
+```sh
+dotnet add package Baker.Godot --version 0.5.0 --source path/to/folder
+```
 
 ```csharp
 using BakerGodot;
@@ -339,7 +344,7 @@ long hp = (long)now.Get(units)["tank"]["hp"];
 4. **Requirements back to Baker** (done), as notes in `requirements/`: 0001 to 0020 shipped
    in Baker and are in use here, 0021 and 0022 since Baker 0.8.0.
 5. **Phase 2** (done, `dev/phase-2-plan.md`): the skirmish sample, steps 1 to 8.
-6. **Phase 3** (done, `dev/phase-3-plan.md`): Godot 4.7, the C# package on NuGet, values a
+6. **Phase 3** (done, `dev/phase-3-plan.md`): Godot 4.7, the C# NuGet package, values a
    threaded simulation reads, and the skirmish ported to C#, giving the GDScript's results.
 
 ## Requirements for Baker
